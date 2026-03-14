@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreoVibe - Discover & Book Talented Artists</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .signup-options {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .signup-option {
+            flex: 1;
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .signup-option:hover {
+            border-color: #6a11cb;
+        }
+        
+        .option-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #6a11cb;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-palette"></i>
+                    CreoVibe
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#platform">Platform</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="auth-buttons">
+                    <a href="javascript:void(0)" class="btn btn-outline" onclick="showLoginModal()">Log In</a>
+                    <a href="javascript:void(0)" class="btn btn-primary" onclick="showSignupTypeModal()">Sign Up</a>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Discover, Book & Connect with Amazing Artists</h1>
+                <p class="hero-description">
+                    CreoVibe is the all-in-one platform that bridges the gap between talented artists and clients looking for creative services. Whether you're an artist showcasing your work or a client seeking creative talent, we've got you covered.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" class="btn btn-primary" onclick="showArtistSearch()">Find Artists</a>
+                    <a href="#platform" class="btn btn-outline">Explore Platform</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>2</h3>
+                        <p>Verified Artists</p>
+                    </div>
+                    <div class="stat">
+                        <h3>2</h3>
+                        <p>Successful Bookings</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4.5★</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <div class="floating-card floating-card-1">
+                        <i class="fas fa-music"></i>
+                        <h4>Musicians</h4>
+                        <p>Live Performances</p>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <i class="fas fa-user-check"></i>
+                        <h4>Dancers</h4>
+                        <p>Live Performances</p>
+                    </div>
+                    <div class="floating-card floating-card-3">
+                        <i class="fas fa-camera"></i>
+                        <h4>Photographers</h4>
+                        <p>Professional Shoots</p>
+                    </div>
+                    <div class="main-hero-image">
+                        <i class="fas fa-users"></i>
+                        <p>Connecting Creativity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Platform Sections -->
+    <section class="platform-section" id="platform">
+        <div class="container">
+            <h2 class="section-title">One Platform, Three Experiences</h2>
+            <p class="section-subtitle">CreoVibe is designed to serve artists, clients, and visitors with a seamless experience tailored to each user's needs.</p>
+            
+            <div class="platform-cards">
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>For Visitors</h3>
+                    <p>Browse artist profiles, explore creative portfolios, and discover talent. Find the perfect artist for your next project with our powerful search and filtering tools.</p>
+                    <div class="platform-features">
+                        <span><i class="fas fa-check"></i> Browse Artists</span>
+                        <span><i class="fas fa-check"></i> View Portfolios</span>
+                        <span><i class="fas fa-check"></i> Read Reviews</span>
+                    </div>
+                    <a href="javascript:void(0)" class="btn btn-outline" onclick="showArtistSearch()">Browse Artists</a>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>For Clients</h3>
+                    <p>Book artists seamlessly, manage appointments, process payments, and leave feedback. Everything you need to hire creative talent in one place.</p>
+                    <div class="platform-features">
+                        <span><i class="fas fa-check"></i> Book Artists</span>
+                        <span><i class="fas fa-check"></i> Manage Calendar</span>
+                        <span><i class="fas fa-check"></i> Secure Payments</span>
+                    </div>
+                    <a href="javascript:void(0)" class="btn btn-primary" onclick="showClientSignup()">Become a Client</a>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>For Artists</h3>
+                    <p>Showcase your portfolio, manage bookings, set your availability, and grow your business. Connect with clients who appreciate your craft.</p>
+                    <div class="platform-features">
+                        <span><i class="fas fa-check"></i> Showcase Portfolio</span>
+                        <span><i class="fas fa-check"></i> Manage Bookings</span>
+                        <span><i class="fas fa-check"></i> Get Paid Securely</span>
+                    </div>
+                    <a href="javascript:void(0)" class="btn btn-primary" onclick="showArtistSignup()">Join as Artist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Designed to make the artist booking experience seamless for everyone involved.</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Advanced Artist Search</h3>
+                    <p>Find artists by category, location, rating, availability, and price range with our powerful filtering system.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Smart Calendar System</h3>
+                    <p>Real-time availability, booking management, and automatic scheduling to avoid conflicts.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment Processing</h3>
+                    <p>Safe and secure transactions with multiple payment options and automated invoicing.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Verified Reviews System</h3>
+                    <p>Authentic feedback from real clients to help you make informed decisions.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Real-time Notifications</h3>
+                    <p>Stay updated with instant alerts for bookings, payments, and messages.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Web Application</h3>
+                    <p>Access our full-featured web platform from any device with an internet connection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How CreoVibe Works</h2>
+            <p class="section-subtitle">Simple steps to connect artists with clients and bring creative projects to life.</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Browse or Register</h3>
+                    <p>Visitors can browse artist profiles. Artists and clients register to access full platform features.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Discover & Connect</h3>
+                    <p>Clients search for artists, view portfolios and availability. Artists showcase their work and set their schedules.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Book & Collaborate</h3>
+                    <p>Clients book artists, manage appointments, and process payments. Artists confirm bookings and deliver their services.</p>
+                </div>
+            </div>
+            
+            <div class="demo-video">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Watch a 2-minute demo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            <p class="section-subtitle">Hear from artists and clients who have transformed their creative collaborations with CreoVibe.</p>
+            
+            <div class="testimonials-slider" id="testimonialSlider">
+                <!-- Testimonial 1 -->
+                <div class="testimonial active">
+                    <p class="testimonial-text">"As a freelance illustrator, CreoVibe has transformed how I find clients. The booking system is seamless, and I've doubled my income since joining!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background: #6a11cb;">S</div>
+                        <div class="client-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>Illustrator & Graphic Designer</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial">
+                    <p class="testimonial-text">"Finding the right photographer for our wedding was effortless with CreoVibe. The platform made comparing portfolios and booking so simple!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background: #2575fc;">M</div>
+                        <div class="client-details">
+                            <h4>Michael Chen</h4>
+                            <p>Event Planner</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial">
+                    <p class="testimonial-text">"The calendar integration and payment system save me hours each week. I can focus on my music while CreoVibe handles the business side."</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background: #ff5e7d;">A</div>
+                        <div class="client-details">
+                            <h4>Alex Rodriguez</h4>
+                            <p>Musician & Producer</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Controls -->
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slider-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                    <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2 class="cta-title">Ready to Start Your Creative Journey?</h2>
+            <p class="cta-description">Join thousands of artists and clients who are already using CreoVibe to create amazing things together.</p>
+            
+            <div class="cta-buttons">
+                <a href="javascript:void(0)" class="btn btn-light" onclick="showSignupTypeModal()">Sign Up Free</a>
+                <a href="javascript:void(0)" class="btn btn-transparent" onclick="showArtistSearch()">Browse Artists</a>
+            </div>
+            
+            <div class="cta-features">
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>No credit card required to sign up</span>
+                </div>
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>30-day free trial for artists</span>
+                </div>
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Cancel anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CreoVibe</h3>
+                    <p>The all-in-one platform connecting artists with clients for seamless creative collaborations.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#platform">Platform</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="javascript:void(0)" onclick="showAboutModal()">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="showFAQModal()">FAQ / Help</a></li>
+                        <li><a href="javascript:void(0)" onclick="showContactModal()">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="showTermsModal()">Terms & Conditions</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPrivacyModal()">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@creovibe.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210 </li>
+                        <li><i class="fas fa-map-marker-alt"></i>45 Creative Hub, CG Road, Ahmedabad, Gujarat 380009 </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CreoVibe. All rights reserved. Designed to connect creative minds.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+        <h2>Log In to CreoVibe</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter password" required>
+            </div>
+            <div class="form-group">
+                <label>Login as:</label>
+                <div>
+                    <label><input type="radio" name="role" value="client" checked> Client</label>
+                    <label><input type="radio" name="role" value="artist"> Artist</label>
+                    <label><input type="radio" name="role" value="admin"> Admin</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+        </form>
+        <!-- CORRECT LINK - ADD THIS -->
+        <p style="text-align:center; margin-top:15px;">
+            New user? <a href="javascript:void(0)" onclick="closeModal('loginModal'); showSignupTypeModal()">Sign up here</a>
+        </p>
+    </div>
+</div>
+    <!-- Signup Type Selection -->
+    <div class="modal" id="signupTypeModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signupTypeModal')">&times;</span>
+            <h2>Join CreoVibe</h2>
+            <p>Choose your role:</p>
+            
+            <div class="signup-options">
+                <div class="signup-option" onclick="selectSignupType('client')">
+                    <div class="option-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Client</h3>
+                    <p>Hire artists for creative projects</p>
+                    <button class="btn btn-primary" onclick="selectSignupType('client')">Continue as Client</button>
+                </div>
+                
+                <div class="signup-option" onclick="selectSignupType('artist')">
+                    <div class="option-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Artist</h3>
+                    <p>Showcase talent & get hired</p>
+                    <button class="btn btn-primary" onclick="selectSignupType('artist')">Continue as Artist</button>
+                </div>
+            </div>
+         <p style="text-align:center; margin-top:15px;">
+    Already have account? <a href="javascript:void(0)" onclick="closeModal('signupTypeModal'); showLoginModal()">Login here</a>
+</p>
+            
+           
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('registerModal')">&times;</span>
+            <h2 id="registerTitle">Create Account</h2>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="Phone number" required>
+                </div>
+                
+                <!-- Client Fields -->
+                <div id="clientFields">
+                    <div class="form-group">
+                        <label>Company (Optional)</label>
+                        <input type="text" placeholder="Company name">
+                    </div>
+                </div>
+                
+                <!-- Artist Fields -->
+                <div id="artistFields" style="display:none;">
+                    <div class="form-group">
+                        <label> Category</label>
+                        <select>
+                            <option>Select category</option>
+                            <option>Musician</option>
+                            <option>Dancer</option>
+                            <option>Photographer</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Experience (Years)</label>
+                        <input type="number" placeholder="e.g., 3">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Modal Functions
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function showSignupTypeModal() {
+            document.getElementById('signupTypeModal').style.display = 'flex';
+        }
+        
+        function showClientSignup() {
+            selectSignupType('client');
+        }
+        
+        function showArtistSignup() {
+            selectSignupType('artist');
+        }
+        
+        function selectSignupType(type) {
+            closeModal('signupTypeModal');
+            
+            const modal = document.getElementById('registerModal');
+            const title = document.getElementById('registerTitle');
+            const clientFields = document.getElementById('clientFields');
+            const artistFields = document.getElementById('artistFields');
+            
+            if (type === 'client') {
+                title.textContent = 'Create Client Account';
+                clientFields.style.display = 'block';
+                artistFields.style.display = 'none';
+            } else {
+                title.textContent = 'Create Artist Account';
+                clientFields.style.display = 'none';
+                artistFields.style.display = 'block';
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Testimonial Slider
+        document.addEventListener("DOMContentLoaded", function () {
+            const testimonials = document.querySelectorAll(".testimonial");
+            const dots = document.querySelectorAll(".dot");
+            const nextBtn = document.querySelector(".next-btn");
+            const prevBtn = document.querySelector(".prev-btn");
+
+            let currentIndex = 0;
+
+            function showTestimonial(index) {
+                testimonials.forEach(t => t.classList.remove("active"));
+                dots.forEach(d => d.classList.remove("active"));
+
+                testimonials[index].classList.add("active");
+                dots[index].classList.add("active");
+            }
+
+            nextBtn.addEventListener("click", () => {
+                currentIndex = (currentIndex + 1) % testimonials.length;
+                showTestimonial(currentIndex);
+            });
+
+            prevBtn.addEventListener("click", () => {
+                currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+                showTestimonial(currentIndex);
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener("click", () => {
+                    currentIndex = parseInt(dot.getAttribute("data-slide"));
+                    showTestimonial(currentIndex);
+                });
+            });
+        });
+        // Add this function to your index.html
+function showArtistSearch() {
+    // Redirect to browse artists page
+    window.location.href = "browse-artists.html";
+}
+    </script>
+</body>
+</html>

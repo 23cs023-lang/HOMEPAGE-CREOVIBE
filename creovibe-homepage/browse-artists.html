@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Artists | CreoVibe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Browse Artists Page Specific Styles */
+        .browse-hero {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .browse-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 20px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, #ff5e7d 0%, #ff8a00 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .filters-section {
+            background: #f8f9fa;
+            padding: 40px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .filter-row {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .artists-grid {
+            padding: 60px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .artists-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .artists-count {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .sort-options select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .artist-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .artist-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .artist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .artist-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .artist-info {
+            padding: 25px;
+        }
+        
+        .artist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .artist-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .artist-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        .artist-category {
+            display: inline-block;
+            background: #e9ecef;
+            color: #6a11cb;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .artist-location {
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .artist-location i {
+            color: #ff5e7d;
+        }
+        
+        .artist-experience {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .artist-experience strong {
+            color: #333;
+        }
+        
+        .artist-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .artist-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-view-profile {
+            flex: 1;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-view-profile:hover {
+            background: #2575fc;
+        }
+        
+        .btn-book {
+            flex: 1;
+            background: #ff5e7d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-book:hover {
+            background: #ff8a00;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .page-btn.active {
+            background: #6a11cb;
+            color: white;
+            border-color: #6a11cb;
+        }
+        
+        .page-btn:hover:not(.active) {
+            border-color: #6a11cb;
+            color: #6a11cb;
+        }
+        
+        @media (max-width: 768px) {
+            .browse-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 15px;
+                padding: 15px;
+            }
+            
+            .search-box input {
+                border-radius: 8px;
+            }
+            
+            .search-btn {
+                border-radius: 8px;
+                padding: 15px;
+            }
+            
+            .artist-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .artists-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same Header as Home Page -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-palette"></i>
+                    CreoVibe
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#platform">Platform</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                
+                <div class="auth-buttons">
+                    <a href="javascript:void(0)" class="btn btn-outline" onclick="showLoginModal()">Log In</a>
+                    <a href="javascript:void(0)" class="btn btn-primary" onclick="showSignupTypeModal()">Sign Up</a>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Browse Artists Content -->
+    <section class="browse-hero">
+        <div class="container">
+            <h1>Discover Amazing Artists Across India</h1>
+            <p>Find the perfect creative talent for your next project from our network of verified artists</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for artists, skills, or locations...">
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="dancer">Dancer</option>
+                        <option value="singer">Singer</option>
+                        <option value="photographer">Photographer</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Location</label>
+                    <select id="locationFilter">
+                        <option value="">All India</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="hyderabad">Hyderabad</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Experience</label>
+                    <select id="experienceFilter">
+                        <option value="">Any Experience</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="2-5">2-5 years</option>
+                        <option value="5-10">5-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Price Range</label>
+                    <select id="priceFilter">
+                        <option value="">Any Price</option>
+                        <option value="0-5000">₹0 - ₹5,000</option>
+                        <option value="5000-20000">₹5,000 - ₹20,000</option>
+                        <option value="20000-50000">₹20,000 - ₹50,000</option>
+                        <option value="50000+">₹50,000+</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Grid -->
+    <section class="artists-grid">
+        <div class="container">
+            <div class="artists-header">
+                <h2>Featured Artists</h2>
+                <div class="artists-count" id="artistsCount">Showing 0 of 0 artists</div>
+                <div class="sort-options">
+                    <select id="sortFilter">
+                        <option>Sort by: Recommended</option>
+                        <option>Sort by: Highest Rated</option>
+                        <option>Sort by: Price: Low to High</option>
+                        <option>Sort by: Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="artist-cards" id="artistCardsContainer">
+                <!-- Artists will be loaded dynamically by JavaScript -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Same Footer as Home Page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CreoVibe</h3>
+                    <p>The all-in-one platform connecting artists with clients for seamless creative collaborations.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#platform">Platform</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="javascript:void(0)" onclick="showAboutModal()">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="showFAQModal()">FAQ / Help</a></li>
+                        <li><a href="javascript:void(0)" onclick="showContactModal()">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="showTermsModal()">Terms & Conditions</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPrivacyModal()">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@creovibe.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 45 Creative Hub, CG Road, Ahmedabad, Gujarat 380009</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CreoVibe. All rights reserved. Designed to connect creative minds.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Sample artist data (in real app, this would come from a database)
+        const artists = [
+            {
+                id: 1,
+                name: "Priya Sharma",
+                category: "dancer",
+                location: "Mumbai, Maharashtra",
+                rating: 4.9,
+                experience: 8,
+                price: 15000,
+                description: "Professional dancer specializing in contemporary and classical styles."
+            },
+            {
+                id: 2,
+                name: "Rahul Verma",
+                category: "singer",
+                location: "Delhi, NCR",
+                rating: 4.7,
+                experience: 5,
+                price: 8000,
+                description: "Versatile singer with expertise in Bollywood and Western music."
+            },
+            {
+                id: 3,
+                name: "Arjun Patel",
+                category: "photographer",
+                location: "Bangalore, Karnataka",
+                rating: 4.8,
+                experience: 10,
+                price: 25000,
+                description: "Award-winning photographer specializing in wedding and fashion photography."
+            },
+            {
+                id: 4,
+                name: "Meena Desai",
+                category: "dancer",
+                location: "Bangalore, Karnataka",
+                rating: 4.6,
+                experience: 6,
+                price: 12000,
+                description: "Expert in classical Indian dance forms with international performance experience."
+            },
+            {
+                id: 5,
+                name: "Karan Singh",
+                category: "singer",
+                location: "Bangalore, Karnataka",
+                rating: 4.5,
+                experience: 4,
+                price: 6000,
+                description: "Soulful singer with expertise in playback singing and live performances."
+            },
+            {
+                id: 6,
+                name: "Ananya Reddy",
+                category: "photographer",
+                location: "Chennai, Tamil Nadu",
+                rating: 4.9,
+                experience: 7,
+                price: 18000,
+                description: "Creative photographer with unique perspective on portrait and landscape photography."
+            },
+            {
+                id: 7,
+                name: "Vikram Joshi",
+                category: "dancer",
+                location: "Pune, Maharashtra",
+                rating: 4.4,
+                experience: 3,
+                price: 9000,
+                description: "Energetic hip-hop and contemporary dance performer."
+            },
+            {
+                id: 8,
+                name: "Sneha Kapoor",
+                category: "singer",
+                location: "Hyderabad, Telangana",
+                rating: 4.7,
+                experience: 8,
+                price: 10000,
+                description: "Trained classical vocalist with modern fusion style."
+            },
+            {
+                id: 9,
+                name: "Rajesh Kumar",
+                category: "photographer",
+                location: "Bangalore, Karnataka",
+                rating: 4.8,
+                experience: 12,
+                price: 30000,
+                description: "Commercial photographer with expertise in product and architectural photography."
+            }
+        ];
+
+        // Function to render artists
+        function renderArtists(artistList) {
+            const container = document.getElementById('artistCardsContainer');
+            const countElement = document.getElementById('artistsCount');
+            
+            if (!container) return;
+            
+            // Update count
+            countElement.textContent = `Showing ${artistList.length} of ${artists.length} artists`;
+            
+            // Clear current cards
+            container.innerHTML = '';
+            
+            // Create cards for each artist
+            artistList.forEach(artist => {
+                const card = document.createElement('div');
+                card.className = 'artist-card';
+                
+                // Determine background color based on category
+                let bgColor = 'linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)';
+                if (artist.category === 'singer') {
+                    bgColor = 'linear-gradient(135deg, #ff5e7d 0%, #ff8a00 100%)';
+                } else if (artist.category === 'photographer') {
+                    bgColor = 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)';
+                }
+                
+                card.innerHTML = `
+                    <div class="artist-image" style="background: ${bgColor};">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="artist-info">
+                        <div class="artist-header">
+                            <h3 class="artist-name">${artist.name}</h3>
+                            <div class="artist-rating">
+                                <i class="fas fa-star"></i> ${artist.rating}
+                            </div>
+                        </div>
+                        <span class="artist-category">${artist.category.charAt(0).toUpperCase() + artist.category.slice(1)}</span>
+                        <div class="artist-location">
+                            <i class="fas fa-map-marker-alt"></i> ${artist.location}
+                        </div>
+                        <div class="artist-experience">
+                            <strong>${artist.experience} years</strong> of professional experience
+                        </div>
+                        <div class="artist-price">₹${artist.price.toLocaleString()} ${artist.category === 'photographer' ? '/ day' : '/ event'}</div>
+                        <p class="artist-description" style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">${artist.description}</p>
+                        <div class="artist-actions">
+                            <button class="btn-view-profile" onclick="viewArtistProfile(${artist.id})">View Profile</button>
+                            <button class="btn-book" onclick="bookArtist(${artist.id})">Book Now</button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // Show message if no artists found
+            if (artistList.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666; margin-bottom: 10px;">No artists found</h3>
+                        <p style="color: #999;">Try adjusting your search or filter criteria</p>
+                        <button class="btn btn-primary" onclick="clearFilters()" style="margin-top: 20px;">
+                            Clear All Filters
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Function to filter artists
+        function filterArtists() {
+            const searchInput = document.querySelector('.search-box input').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            const experienceFilter = document.getElementById('experienceFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            let filteredArtists = artists.filter(artist => {
+                // Search filter
+                const matchesSearch = searchInput === '' || 
+                    artist.name.toLowerCase().includes(searchInput) ||
+                    artist.category.toLowerCase().includes(searchInput) ||
+                    artist.location.toLowerCase().includes(searchInput) ||
+                    artist.description.toLowerCase().includes(searchInput);
+                
+                // Category filter
+                const matchesCategory = categoryFilter === '' || artist.category === categoryFilter;
+                
+                // Location filter
+                let matchesLocation = locationFilter === '';
+                if (locationFilter === 'bangalore') {
+                    matchesLocation = artist.location.toLowerCase().includes('bangalore');
+                } else if (locationFilter) {
+                    matchesLocation = artist.location.toLowerCase().includes(locationFilter);
+                }
+                
+                // Experience filter
+                let matchesExperience = experienceFilter === '';
+                if (experienceFilter === '0-2') {
+                    matchesExperience = artist.experience >= 0 && artist.experience <= 2;
+                } else if (experienceFilter === '2-5') {
+                    matchesExperience = artist.experience > 2 && artist.experience <= 5;
+                } else if (experienceFilter === '5-10') {
+                    matchesExperience = artist.experience > 5 && artist.experience <= 10;
+                } else if (experienceFilter === '10+') {
+                    matchesExperience = artist.experience > 10;
+                }
+                
+                // Price filter
+                let matchesPrice = priceFilter === '';
+                if (priceFilter === '0-5000') {
+                    matchesPrice = artist.price >= 0 && artist.price <= 5000;
+                } else if (priceFilter === '5000-20000') {
+                    matchesPrice = artist.price > 5000 && artist.price <= 20000;
+                } else if (priceFilter === '20000-50000') {
+                    matchesPrice = artist.price > 20000 && artist.price <= 50000;
+                } else if (priceFilter === '50000+') {
+                    matchesPrice = artist.price > 50000;
+                }
+                
+                return matchesSearch && matchesCategory && matchesLocation && matchesExperience && matchesPrice;
+            });
+            
+            // Sort artists
+            if (sortBy.includes('Highest Rated')) {
+                filteredArtists.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy.includes('Price: Low to High')) {
+                filteredArtists.sort((a, b) => a.price - b.price);
+            } else if (sortBy.includes('Price: High to Low')) {
+                filteredArtists.sort((a, b) => b.price - a.price);
+            }
+            
+            renderArtists(filteredArtists);
+        }
+
+        // Function to clear all filters
+        function clearFilters() {
+            document.querySelector('.search-box input').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('experienceFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('sortFilter').value = 'Sort by: Recommended';
+            filterArtists(); // Re-filter with cleared criteria
+        }
+
+        // Function to view artist profile
+        function viewArtistProfile(id) {
+            // Redirect to artist profile page with ID parameter
+            window.location.href = `artist-profile.html?id=${id}`;
+        }
+
+        // Function to book an artist
+        function bookArtist(id) {
+            const artist = artists.find(a => a.id === id);
+            if (artist) {
+                alert(`Booking ${artist.name}\n\nPlease login or signup to book this artist.`);
+                // In a real app, you would show a booking modal or redirect to booking page
+            }
+        }
+
+        // Initialize page with all artists
+        document.addEventListener('DOMContentLoaded', function() {
+            renderArtists(artists);
+            
+            // Add event listeners for search and filters
+            document.querySelector('.search-btn').addEventListener('click', filterArtists);
+            document.querySelector('.search-box input').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    filterArtists();
+                }
+            });
+            
+            // Add change listeners to all filters
+            document.getElementById('categoryFilter').addEventListener('change', filterArtists);
+            document.getElementById('locationFilter').addEventListener('change', filterArtists);
+            document.getElementById('experienceFilter').addEventListener('change', filterArtists);
+            document.getElementById('priceFilter').addEventListener('change', filterArtists);
+            document.getElementById('sortFilter').addEventListener('change', filterArtists);
+            
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+
+        // Modal Functions (same as index.html)
+        function showLoginModal() {
+            alert("Login modal would appear here. For now, please use the home page login.");
+        }
+        
+        function showSignupTypeModal() {
+            alert("Signup modal would appear here. For now, please use the home page signup.");
+        }
+        
+        function showAboutModal() {
+            alert("About Us modal would open here.");
+        }
+        
+        function showFAQModal() {
+            alert("FAQ modal would open here.");
+        }
+        
+        function showContactModal() {
+            alert("Contact modal would open here.");
+        }
+        
+        function showTermsModal() {
+            alert("Terms & Conditions modal would open here.");
+        }
+        
+        function showPrivacyModal() {
+            alert("Privacy Policy modal would open here.");
+        }
+    </script>
+</body>
+</html>

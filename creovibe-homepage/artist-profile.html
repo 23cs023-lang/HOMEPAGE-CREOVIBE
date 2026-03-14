@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Profile | CreoVibe</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GLOBAL STYLES ONLY -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE-SPECIFIC STYLES -->
+    <style>
+        .profile-hero {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5e7d 0%, #ff8a00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .profile-category {
+            display: inline-block;
+            background: #6a11cb;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-rating {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-location,
+        .profile-experience,
+        .profile-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .profile-location i,
+        .profile-experience i,
+        .profile-price i {
+            color: #6a11cb;
+            width: 20px;
+        }
+
+        .profile-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .profile-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .reviews-container {
+            margin-top: 20px;
+        }
+
+        .review {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .review-rating {
+            color: #ffc107;
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .booking-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .booking-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .btn-book-profile {
+            background: linear-gradient(135deg, #ff5e7d 0%, #ff8a00 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+
+        .btn-book-profile:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #6a11cb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #2575fc;
+        }
+
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-palette"></i> CreoVibe
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#platform">Platform</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="browse-artists.html">Browse Artists</a></li>
+                </ul>
+
+                <div class="auth-buttons">
+                    <a class="btn btn-outline" onclick="showLoginModal()">Log In</a>
+                    <a class="btn btn-primary" onclick="showSignupTypeModal()">Sign Up</a>
+                </div>
+
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Hero -->
+    <section class="profile-hero">
+        <div class="container">
+            <h1>Artist Profile</h1>
+            <p>Discover the talent and creativity of our verified artists</p>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="artistAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="artistName">Loading...</h1>
+                <span class="profile-category" id="artistCategory">Category</span>
+                <div class="profile-rating" id="artistRating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    4.5
+                </div>
+                <div class="profile-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="artistLocation">Location</span>
+                </div>
+                <div class="profile-experience">
+                    <i class="fas fa-briefcase"></i>
+                    <span id="artistExperience">0 years of experience</span>
+                </div>
+                <div class="profile-price">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span id="artistPrice">₹0</span> per event
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <!-- Left Column -->
+            <div>
+                <div class="profile-section">
+                    <h3>About Me</h3>
+                    <p id="artistDescription">Loading description...</p>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>Portfolio Gallery</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px;">
+                        <div style="background: #f0f0f0; height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999;">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div style="background: #f0f0f0; height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999;">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div style="background: #f0f0f0; height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999;">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>Reviews & Feedback</h3>
+                    <div class="reviews-container" id="reviewsContainer">
+                        <!-- Reviews will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Booking Form -->
+            <div>
+                <div class="profile-section">
+                    <h3>Book This Artist</h3>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-group">
+                            <label for="eventDate">Event Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" required>
+                                <option value="">Select event type</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="birthday">Birthday Party</option>
+                                <option value="concert">Concert/Performance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="duration">Duration (Hours)</label>
+                            <select id="duration" required>
+                                <option value="2">2 hours</option>
+                                <option value="3">3 hours</option>
+                                <option value="4">4 hours</option>
+                                <option value="5">5+ hours</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventLocation">Event Location</label>
+                            <input type="text" id="eventLocation" placeholder="Enter event address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests</label>
+                            <textarea id="specialRequests" placeholder="Any special requirements or notes..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Estimated Total:</label>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #6a11cb;" id="estimatedTotal">
+                                ₹0
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-book-profile">Request Booking</button>
+                        <p style="text-align: center; margin-top: 10px; color: #666; font-size: 0.9rem;">
+                            You'll be asked to login or register to complete the booking
+                        </p>
+                    </form>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="browse-artists.html" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Back to Artists
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CreoVibe</h3>
+                    <p>The all-in-one platform connecting artists with clients for seamless creative collaborations.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#platform">Platform</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="javascript:void(0)" onclick="showAboutModal()">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="showFAQModal()">FAQ / Help</a></li>
+                        <li><a href="javascript:void(0)" onclick="showContactModal()">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="showTermsModal()">Terms & Conditions</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPrivacyModal()">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@creovibe.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 45 Creative Hub, CG Road, Ahmedabad, Gujarat 380009</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CreoVibe. All rights reserved. Designed to connect creative minds.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample artist data (same as in browse-artists.html)
+        const artists = [
+            {
+                id: 1,
+                name: "Priya Sharma",
+                category: "dancer",
+                location: "Mumbai, Maharashtra",
+                rating: 4.9,
+                experience: 8,
+                price: 15000,
+                description: "Professional dancer specializing in contemporary and classical styles with over 8 years of experience. Trained in Kathak and Contemporary dance forms. Has performed at various national and international events including the India International Dance Festival."
+            },
+            {
+                id: 2,
+                name: "Rahul Verma",
+                category: "singer",
+                location: "Delhi, NCR",
+                rating: 4.7,
+                experience: 5,
+                price: 8000,
+                description: "Versatile singer with expertise in Bollywood and Western music. Winner of Singing Star 2020 competition. Specializes in romantic ballads and high-energy performance songs."
+            },
+            {
+                id: 3,
+                name: "Arjun Patel",
+                category: "photographer",
+                location: "Bangalore, Karnataka",
+                rating: 4.8,
+                experience: 10,
+                price: 25000,
+                description: "Award-winning photographer specializing in wedding and fashion photography. Published in Vogue India and Wedding Affair magazine. Known for capturing candid moments and natural lighting."
+            },
+            {
+                id: 4,
+                name: "Meena Desai",
+                category: "dancer",
+                location: "Bangalore, Karnataka",
+                rating: 4.6,
+                experience: 6,
+                price: 12000,
+                description: "Expert in classical Indian dance forms with international performance experience. Specializes in Bharatanatyam and has performed in USA, UK, and Singapore cultural festivals."
+            },
+            {
+                id: 5,
+                name: "Karan Singh",
+                category: "singer",
+                location: "Bangalore, Karnataka",
+                rating: 4.5,
+                experience: 4,
+                price: 6000,
+                description: "Soulful singer with expertise in playback singing and live performances. Background vocalist for several Bollywood movies. Specializes in Sufi and devotional music."
+            },
+            {
+                id: 6,
+                name: "Ananya Reddy",
+                category: "photographer",
+                location: "Chennai, Tamil Nadu",
+                rating: 4.9,
+                experience: 7,
+                price: 18000,
+                description: "Creative photographer with unique perspective on portrait and landscape photography. Expert in outdoor and travel photography. Uses natural elements to create stunning compositions."
+            },
+            {
+                id: 7,
+                name: "Vikram Joshi",
+                category: "dancer",
+                location: "Pune, Maharashtra",
+                rating: 4.4,
+                experience: 3,
+                price: 9000,
+                description: "Energetic hip-hop and contemporary dance performer. Choreographer for MTV Dance Reality shows. Specializes in street dance forms and fusion performances."
+            },
+            {
+                id: 8,
+                name: "Sneha Kapoor",
+                category: "singer",
+                location: "Hyderabad, Telangana",
+                rating: 4.7,
+                experience: 8,
+                price: 10000,
+                description: "Trained classical vocalist with modern fusion style. Disciple of Pandit Jasraj. Blends Hindustani classical with contemporary music for unique performances."
+            },
+            {
+                id: 9,
+                name: "Rajesh Kumar",
+                category: "photographer",
+                location: "Bangalore, Karnataka",
+                rating: 4.8,
+                experience: 12,
+                price: 30000,
+                description: "Commercial photographer with expertise in product and architectural photography. Works with major brands like Amazon, Flipkart, and Tata. Expert in studio lighting and product staging."
+            }
+        ];
+
+        // Sample reviews data
+        const reviews = {
+            1: [
+                { name: "Rahul Mehta", rating: 5, comment: "Priya's performance at our corporate event was breathtaking! She captivated the entire audience.", date: "2023-10-15" },
+                { name: "Sonia Reddy", rating: 4.5, comment: "Beautiful classical dance performance. Very professional and punctual.", date: "2023-09-22" }
+            ],
+            2: [
+                { name: "Amit Shah", rating: 5, comment: "Rahul made our wedding ceremony magical with his soulful singing.", date: "2023-11-10" },
+                { name: "Priya Nair", rating: 4, comment: "Great voice and stage presence. Our guests loved his performance.", date: "2023-10-05" }
+            ],
+            3: [
+                { name: "Rohit & Tina", rating: 5, comment: "Arjun captured the most beautiful moments of our wedding. Highly recommended!", date: "2023-12-01" },
+                { name: "Fashion House", rating: 4.5, comment: "Professional work for our fashion catalog. Excellent lighting and composition.", date: "2023-11-18" }
+            ]
+        };
+
+        // Load artist data from URL parameter
+        function loadArtistProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const artistId = parseInt(urlParams.get('id'));
+            
+            console.log("URL Params:", window.location.search); // Debug
+            console.log("Artist ID:", artistId); // Debug
+            
+            const artist = artists.find(a => a.id === artistId);
+            
+            if (artist) {
+                // Update page title
+                document.title = `${artist.name} | CreoVibe`;
+                
+                // Update avatar color based on category
+                const avatar = document.getElementById('artistAvatar');
+                if (artist.category === 'singer') {
+                    avatar.style.background = 'linear-gradient(135deg, #ff5e7d 0%, #ff8a00 100%)';
+                } else if (artist.category === 'photographer') {
+                    avatar.style.background = 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)';
+                } else {
+                    avatar.style.background = 'linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)';
+                }
+                
+                // Update avatar initial
+                avatar.innerHTML = `<span style="font-size: 4rem;">${artist.name.charAt(0)}</span>`;
+                
+                // Update artist info
+                document.getElementById('artistName').textContent = artist.name;
+                document.getElementById('artistCategory').textContent = artist.category.charAt(0).toUpperCase() + artist.category.slice(1);
+                document.getElementById('artistLocation').textContent = artist.location;
+                document.getElementById('artistExperience').textContent = `${artist.experience} years of professional experience`;
+                document.getElementById('artistPrice').textContent = `₹${artist.price.toLocaleString()}`;
+                document.getElementById('artistDescription').textContent = artist.description;
+                
+                // Update rating stars
+                const ratingElement = document.getElementById('artistRating');
+                ratingElement.innerHTML = '';
+                const fullStars = Math.floor(artist.rating);
+                const hasHalfStar = artist.rating % 1 >= 0.5;
+                
+                for (let i = 0; i < fullStars; i++) {
+                    ratingElement.innerHTML += '<i class="fas fa-star"></i> ';
+                }
+                if (hasHalfStar) {
+                    ratingElement.innerHTML += '<i class="fas fa-star-half-alt"></i> ';
+                }
+                ratingElement.innerHTML += ` ${artist.rating}`;
+                
+                // Load reviews
+                const reviewsContainer = document.getElementById('reviewsContainer');
+                const artistReviews = reviews[artistId] || [];
+                
+                if (artistReviews.length > 0) {
+                    reviewsContainer.innerHTML = '';
+                    artistReviews.forEach(review => {
+                        const reviewElement = document.createElement('div');
+                        reviewElement.className = 'review';
+                        reviewElement.innerHTML = `
+                            <div class="review-header">
+                                <div class="reviewer-name">${review.name}</div>
+                                <div class="review-rating">${'★'.repeat(Math.floor(review.rating))}${review.rating % 1 >= 0.5 ? '½' : ''} ${review.rating}</div>
+                            </div>
+                            <p>${review.comment}</p>
+                            <div style="color: #999; font-size: 0.9rem;">${review.date}</div>
+                        `;
+                        reviewsContainer.appendChild(reviewElement);
+                    });
+                } else {
+                    reviewsContainer.innerHTML = '<p style="color: #666; text-align: center;">No reviews yet. Be the first to review this artist!</p>';
+                }
+                
+                // Update booking form total
+                updateTotalPrice();
+            } else {
+                // Artist not found
+                document.getElementById('artistName').textContent = 'Artist Not Found';
+                document.getElementById('artistDescription').textContent = 'The requested artist profile could not be found.';
+            }
+        }
+
+        // Update total price based on duration
+        function updateTotalPrice() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const artistId = parseInt(urlParams.get('id'));
+            const artist = artists.find(a => a.id === artistId);
+            
+            if (artist) {
+                const duration = parseInt(document.getElementById('duration').value);
+                const basePrice = artist.price;
+                
+                // Calculate price: base price + (extra hours * hourly rate)
+                let totalPrice = basePrice;
+                if (duration > 2) {
+                    const hourlyRate = basePrice / 2; // Assuming base price is for 2 hours
+                    totalPrice = basePrice + ((duration - 2) * hourlyRate);
+                }
+                
+                document.getElementById('estimatedTotal').textContent = `₹${Math.round(totalPrice).toLocaleString()}`;
+            }
+        }
+
+        // Booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const artistId = parseInt(urlParams.get('id'));
+            const artist = artists.find(a => a.id === artistId);
+            
+            if (artist) {
+                alert(`Booking request submitted for ${artist.name}!\n\nYou will be redirected to login/registration to complete the booking process.`);
+                // In real app, redirect to login/booking page
+            }
+        });
+
+        // Update total when duration changes
+        document.getElementById('duration').addEventListener('change', updateTotalPrice);
+
+        // Load artist profile when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadArtistProfile();
+            
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+
+        // Modal functions (same as other pages)
+        function showLoginModal() {
+            alert("Login modal would appear here. Please login to book artists.");
+        }
+        
+        function showSignupTypeModal() {
+            alert("Signup modal would appear here.");
+        }
+        
+        function showAboutModal() {
+            alert("About Us modal would open here.");
+        }
+        
+        function showFAQModal() {
+            alert("FAQ modal would open here.");
+        }
+        
+        function showContactModal() {
+            alert("Contact modal would open here.");
+        }
+        
+        function showTermsModal() {
+            alert("Terms & Conditions modal would open here.");
+        }
+        
+        function showPrivacyModal() {
+            alert("Privacy Policy modal would open here.");
+        }
+    </script>
+</body>
+</html>
